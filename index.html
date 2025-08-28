@@ -1,190 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Game</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game</title>
 </head>
 
 <style>
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: 'Arial', sans-serif;
-}
+  * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
 
-body {
-  background: linear-gradient(to top, #ff7e5f, #feb47b); /* Приятный градиент фона */
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
 
-.container {
-  display: grid;
-  grid-template-columns: repeat(3, 200px);
-  grid-template-rows: repeat(3, 200px);
-  gap: 10px;
-  justify-content: center;
-  align-items: center;
-  width: 630px;
-  height: 630px;
-  background: #fff;
-  border: 5px solid #ff6f61;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
+  /* Animated background particles */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+  }
 
-.box {
-  width: 100%;
-  height: 100%;
-  background-color: #ffcccb;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-}
+  @keyframes float {
 
-.box:hover {
-  transform: scale(1.05);
-}
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
 
-.background_color {
-  background-color: #f9c2b0;
-}
+    50% {
+      transform: translateY(-20px);
+    }
+  }
 
+  .game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+  }
 
-.points {
-  font-size: 24px;
-  color: #ff6f61;
-  font-weight: bold;
-  text-align: center;
-}
+  .game-header {
+    text-align: center;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
 
-.points1 {
-  font-size: 28px;
-  font-weight: bold;
-  color: #ff6f61;
-  text-align: center;
-  font-family: 'Arial', sans-serif;
-}
+  .game-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-@media (max-width: 768px) {
+  .game-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    opacity: 0.9;
+    font-weight: 300;
+  }
+
   .container {
-    width: 90%;
-    height: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: clamp(8px, 2vw, 15px);
+    width: clamp(300px, 80vw, 450px);
+    height: clamp(300px, 80vw, 450px);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: clamp(15px, 3vw, 25px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
+
   .box {
-    width: 60%;
-    height: 60%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
   }
-}
 
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
+  .box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
   }
-  50% {
-    transform: translateY(-10px);
+
+  .box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
   }
-}
 
+  .box:hover::before {
+    left: 100%;
+  }
 
+  .box:active {
+    transform: translateY(-2px) scale(0.98);
+  }
 
-#block1 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  .background_color {
+    background: linear-gradient(145deg, #ff9a9e, #fecfef) !important;
+    border: 2px solid #ff6b9d !important;
+    box-shadow:
+      0 0 30px rgba(255, 107, 157, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    animation: pulse 1s infinite;
+  }
 
-}
+  @keyframes pulse {
 
-.points1 {
-	display: block;
-	text-align: center;
- border: 1px solid;
- width: 200px;
- height: 200px;
- margin-top: -560px;
- margin-left: 74px;
- border-radius: 50%;
- background: pink;
-}
+    0%,
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+    }
 
-#block2 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255, 107, 157, 0.8);
+    }
+  }
 
-}
-#block3 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  .points-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 30px);
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    min-width: clamp(200px, 40vw, 300px);
+  }
 
-}
-#block4 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  .points-title {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fecfef;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
 
-}
-#block5 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  .points {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 5px;
+  }
 
-}
-#block6 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  .points-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    opacity: 0.8;
+    font-weight: 300;
+  }
 
-}
-#block7 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
 
-}
-#block8 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+    .game-wrapper {
+      gap: 20px;
+    }
 
-}
-#block9 {
- width: 199px;
- height: 199px;
- border: 1px solid #000;
+    .container {
+      gap: clamp(5px, 1.5vw, 10px);
+      padding: clamp(10px, 2vw, 15px);
+    }
 
-}
+    .box {
+      border-radius: 10px;
+    }
 
+    .box:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+  }
 
-.background_color {
- background: #FFCC4D;
-}	
+  @media (max-width: 480px) {
+    .container {
+      width: clamp(280px, 90vw, 350px);
+      height: clamp(280px, 90vw, 350px);
+    }
 
+    .game-wrapper {
+      gap: 15px;
+    }
+  }
+
+  /* Landscape mobile */
+  @media (max-height: 500px) and (orientation: landscape) {
+    body {
+      flex-direction: row;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .game-wrapper {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .container {
+      width: clamp(250px, 45vw, 350px);
+      height: clamp(250px, 45vw, 350px);
+    }
+
+    .game-header {
+      text-align: left;
+    }
+
+    .points-container {
+      max-width: 200px;
+    }
+  }
+
+  /* Success/Error animations */
+  @keyframes success {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.1);
+      background: linear-gradient(145deg, #4facfe, #00f2fe);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes error {
+    0% {
+      transform: scale(1);
+    }
+
+    25% {
+      transform: translateX(-5px);
+      background: linear-gradient(145deg, #ff6b6b, #ffa8a8);
+    }
+
+    75% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .success-click {
+    animation: success 0.3s ease-out;
+  }
+
+  .error-click {
+    animation: error 0.3s ease-out;
+  }
 </style>
+
 <body>
- <div class="container">
- <div class="box" id="block1"></div>
- <div class="box" id="block2"></div>
- <div class="box" id="block3"></div>
- <div class="box" id="block4"></div>
- <div class="box" id="block5"></div>
- <div class="box" id="block6"></div>
- <div class="box" id="block7"></div>
- <div class="box" id="block8"></div>
- <div class="box" id="block9"></div>
-</div>
-<div class="points1">
-<div class="points" style="margin-top:80px; font-size: 20px; font-weight: bolder;">->POINTS<- <br>click on the block</div>
-</div>
-	<script src="js/main.js"></script>
+  <div class="game-wrapper">
+    <div class="game-header">
+      <h1 class="game-title">Reaction Master</h1>
+      <p class="game-subtitle">Click the glowing blocks as fast as you can!</p>
+    </div>
+
+    <div class="container">
+      <div class="box" id="block1"></div>
+      <div class="box" id="block2"></div>
+      <div class="box" id="block3"></div>
+      <div class="box" id="block4"></div>
+      <div class="box" id="block5"></div>
+      <div class="box" id="block6"></div>
+      <div class="box" id="block7"></div>
+      <div class="box" id="block8"></div>
+      <div class="box" id="block9"></div>
+    </div>
+
+    <div class="points-container">
+      <div class="points-title">SCORE</div>
+      <div class="points" id="score-display">0</div>
+      <div class="points-subtitle">Click the highlighted block!</div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
 </body>
+
 </html>
