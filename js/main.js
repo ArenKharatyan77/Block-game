@@ -1,13 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
-  let timer = 2500; // Начальный интервал
+  let timer = 2500; 
   let gameTime;
   let gameActive = true;
-  let wrongAttempts = 0; // количество неправильных кликов
+  let wrongAttempts = 0; 
 
   const container = document.querySelector(".container");
   const scoreDisplay = document.getElementById("score-display");
 
-  let currentScore = parseInt(localStorage.getItem("points")) || 0;
+  let currentScore = 0; 
   scoreDisplay.textContent = currentScore;
 
   function startGameLoop() {
@@ -33,22 +33,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const highlightedBox = document.querySelector(".background_color");
 
       if (box === highlightedBox) {
-        // ✅ правильный клик
         currentScore++;
         box.classList.add("success-click");
         setTimeout(() => box.classList.remove("success-click"), 300);
 
         scoreDisplay.textContent = currentScore;
-        localStorage.setItem("points", currentScore);
       } else {
-        // ❌ неправильный клик
         currentScore--;
-        wrongAttempts++; // увеличиваем число ошибок
+        wrongAttempts++; 
         box.classList.add("error-click");
         setTimeout(() => box.classList.remove("error-click"), 300);
 
         scoreDisplay.textContent = currentScore;
-        localStorage.setItem("points", currentScore);
 
         if (wrongAttempts >= 20) {
           gameActive = false;
@@ -60,8 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
-      // ⚡ Ускорение игры после каждого клика
-      timer = Math.max(200, timer - 50); // минимальная скорость 200мс
+      timer = Math.max(200, timer - 50); 
       clearInterval(gameTime);
       startGameLoop();
     });
