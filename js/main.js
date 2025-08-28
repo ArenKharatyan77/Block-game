@@ -82,11 +82,3 @@ item.addEventListener('click',function(){
       })
  })
 
-
-
-// Payman petqa eli drvi axper vor ete en bloky vorin 
-// vor sxmel es ed pahin mer drac klasic uni ed depqm menak aragana
-
-
-
-///true false ov petq a arvi 
